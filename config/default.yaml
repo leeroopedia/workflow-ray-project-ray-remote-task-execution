@@ -1,0 +1,45 @@
+# Ray Remote Task Execution - Default Configuration
+#
+# Adjust these settings based on your cluster setup and workload.
+
+# Ray runtime initialization
+runtime:
+  # Cluster address. Set to null for local single-node mode.
+  # Examples:
+  #   "auto"                   - connect to existing cluster
+  #   "ray://192.168.1.10:10001" - connect to specific head node
+  address: null
+
+  # Resource overrides for local mode (ignored in cluster mode)
+  num_cpus: null
+  num_gpus: null
+
+  # Runtime environment for dependency isolation
+  runtime_env: null
+  #   pip:
+  #     - numpy>=1.21
+  #     - pandas
+
+# Task configuration
+tasks:
+  # Default resource requirements per task
+  default_num_cpus: 1
+  default_num_gpus: 0
+
+  # Max retries on worker failure
+  max_retries: 3
+
+# Result collection
+results:
+  # Timeout in seconds for ray.get() calls (null = wait indefinitely)
+  get_timeout: null
+
+  # Number of results to wait for in ray.wait()
+  wait_num_returns: 1
+
+  # Timeout in seconds for ray.wait() (null = wait indefinitely)
+  wait_timeout: null
+
+# Logging
+logging:
+  level: INFO   # DEBUG, INFO, WARNING, ERROR
